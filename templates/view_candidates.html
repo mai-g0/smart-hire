@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Candidates — {{ job.title }} — SmartHire{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:28px;" class="fade-up">
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">
+        <i class="fa-solid fa-users"></i> Candidates
+      </div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:0.04em;color:var(--text-primary);margin-bottom:4px;">
+        {{ job.title }}
+      </h1>
+      <p style="color:var(--text-muted);font-size:0.85rem;">
+        {% if job.location %}<i class="fa-solid fa-location-dot fa-xs"></i> {{ job.location }} &nbsp;·&nbsp; {% endif %}
+        {{ applications|length }} applicant(s) &nbsp;·&nbsp;
+        <span class="badge badge-{{ job.status }}">{{ job.status }}</span>
+      </p>
+    </div>
+    <a href="{{ url_for('employer_dashboard') }}" class="btn btn-ghost btn-sm">
+      <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+  </div>
+
+  <!-- Job Summary -->
+  <div class="glass-card fade-up">
+    <div class="card-title" style="margin-bottom:14px;">
+      <span class="card-title-icon"><i class="fa-solid fa-file-lines"></i></span> Job Details
+    </div>
+    <div class="form-row" style="gap:24px;">
+      <div>
+        <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Description</p>
+        <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;font-weight:300;">{{ job.description }}</p>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Required Skills</p>
+        <div class="skill-tags">
+          {% for skill in job.required_skills.split(',') %}
+            <span class="skill-tag">{{ skill.strip() }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Candidates List -->
+  <div class="glass-card fade-up fade-up-2">
+    <div class="card-header-row">
+      <div class="card-title">
+        <span class="card-title-icon"><i class="fa-solid fa-ranking-star"></i></span>
+        AI-Ranked Candidates
+      </div>
+      <span style="font-size:0.8rem;color:var(--text-muted);">Sorted highest match first</span>
+    </div>
+
+    {% if applications %}
+      <div class="candidate-list">
+        {% for app in applications %}
+          <div class="candidate-row">
+            <div class="candidate-left">
+              <div class="candidate-rank">#{{ loop.index }}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="candidate-name">{{ app.full_name }}</div>
+                <div class="candidate-email"><i class="fa-solid fa-envelope fa-xs"></i> {{ app.email }}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">
+                  <i class="fa-solid fa-calendar fa-xs"></i> Applied {{ app.applied_at }}
+                </div>
+                {% if app.extracted_skills %}
+                  <div class="skill-tags">
+                    {% for skill in app.extracted_skills.split(', ')[:7] %}
+                      <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                    {% if app.extracted_skills.split(', ')|length > 7 %}
+                      <span class="skill-tag" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text-muted);">
+                        +{{ app.extracted_skills.split(', ')|length - 7 }} more
+                      </span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            <div class="score-badge-lg {% if app.match_score >= 70 %}score-high{% elif app.match_score >= 45 %}score-mid{% else %}score-low{% endif %}">
+              {{ app.match_score }}%
+              <small>match</small>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);">Score Guide:</span>
+        <div class="legend-item"><span class="legend-dot dot-high"></span> 70–100% &mdash; Excellent fit</div>
+        <div class="legend-item"><span class="legend-dot dot-mid"></span> 45–69% &mdash; Good fit</div>
+        <div class="legend-item"><span class="legend-dot dot-low"></span> 0–44% &mdash; Partial fit</div>
+      </div>
+
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-inbox"></i></div>
+        <p>No applications yet. Share this job to attract candidates.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

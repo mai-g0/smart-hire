@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Saved Jobs — SmartHire{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div style="max-width:980px;margin:0 auto">
+    <div class="page-header fade-up">
+      <h1><i class="fa-solid fa-bookmark" style="color:var(--accent)"></i> Saved Jobs</h1>
+      <p>{{ jobs|length }} jobs bookmarked</p>
+    </div>
+
+    {% if jobs %}
+    <div class="job-cards fade-up fade-up-2">
+      {% for job in jobs %}
+      <div class="job-card">
+        <div class="job-card-header">
+          <div class="job-company-logo" style="width:52px;height:52px">
+            {% if job.company_logo %}
+            <img src="{{ job.company_logo }}" alt="Company">
+            {% else %}
+            <i class="fa-solid fa-building"></i>
+            {% endif %}
+          </div>
+          <div class="job-card-main">
+            <h3 class="job-card-title"><a href="{{ url_for('view_job', job_id=job.id) }}">{{ job.title }}</a></h3>
+            <div class="job-card-company">
+              {% if job.company_name %}{{ job.company_name }}{% else %}Company{% endif %} • {{ job.location or 'Kenya' }}
+            </div>
+          </div>
+          <button class="btn-save-job saved" data-job-id="{{ job.id }}">
+            <i class="fa-solid fa-bookmark"></i>
+          </button>
+        </div>
+        <div class="job-card-body">
+          <p class="job-card-desc">{{ job.description[:160] }}...</p>
+          <div class="job-card-tags">
+            {% if job.job_type %}<span class="job-tag job-tag-type">{{ job.job_type }}</span>{% endif %}
+            {% if job.min_salary %}<span class="job-tag job-tag-salary">KES {{ "{:,.0f}".format(job.min_salary) }}</span>{% endif %}
+          </div>
+        </div>
+        <div class="job-card-footer">
+          <div class="job-card-meta">
+            <span><i class="fa-solid fa-clock"></i> Saved {{ job.saved_at[:10] }}</span>
+          </div>
+          <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-paper-plane"></i> Apply Now
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card fade-up">
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <p>You haven't saved any jobs yet</p>
+        <a href="{{ url_for('browse_jobs') }}" class="btn btn-primary">Browse Jobs</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.btn-save-job').forEach(btn => {
+  btn.addEventListener('click', async function() {
+    const jobId = this.dataset.jobId;
+    await fetch(`/api/save-job/${jobId}`, {method: 'POST'});
+    this.closest('.job-card').style.opacity = '0';
+    setTimeout(() => location.reload(), 300);
+  });
+});
+</script>
+{% endblock %}

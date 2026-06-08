@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Upload CV — SmartHire{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="form-card">
+    <h2><i class="fa-solid fa-file-arrow-up text-accent"></i> Upload Your CV</h2>
+    <p>Supported formats: PDF or TXT &mdash; max 16 MB. Our AI will extract your skills automatically.</p>
+
+    <form method="POST" action="{{ url_for('upload_cv') }}" enctype="multipart/form-data">
+
+      <div class="upload-box" id="uploadBox">
+        <div class="upload-icon-wrap">
+          <i class="fa-solid fa-cloud-arrow-up" style="color:var(--accent);"></i>
+        </div>
+        <p><strong>Click to choose a file</strong> or drag &amp; drop here</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">PDF or TXT &bull; Max 16 MB</p>
+        <input type="file" name="cv_file" id="cvFile" accept=".pdf,.txt" required
+               onchange="showFileName(this)">
+      </div>
+
+      <div id="fileNamePill" style="display:none;margin-top:14px;text-align:center;">
+        <span class="file-name-pill">
+          <i class="fa-solid fa-file-check"></i>
+          <span id="fileNameText"></span>
+        </span>
+      </div>
+
+      <div class="tips-box">
+        <strong><i class="fa-solid fa-lightbulb"></i> Tips for better AI matching</strong>
+        <ul>
+          <li>Include a clearly labelled <strong>Skills</strong> section</li>
+          <li>List programming languages, frameworks, and tools</li>
+          <li>Mention cloud platforms: AWS, Azure, GCP, Docker</li>
+          <li>Use plain text formatting — simple PDFs extract best</li>
+          <li>Include years of experience where relevant</li>
+        </ul>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:24px;">
+        <i class="fa-solid fa-microchip"></i> Upload &amp; Analyse with AI
+      </button>
+    </form>
+  </div>
+</div>
+
+{% block extra_js %}
+<script>
+function showFileName(input) {
+  if (input.files && input.files[0]) {
+    const pill = document.getElementById('fileNamePill');
+    document.getElementById('fileNameText').textContent = input.files[0].name;
+    pill.style.display = 'block';
+    // Highlight the box
+    document.getElementById('uploadBox').style.borderColor = 'var(--accent)';
+    document.getElementById('uploadBox').style.background = 'var(--accent-dim)';
+  }
+}
+
+// Drag-and-drop visual
+const box = document.getElementById('uploadBox');
+box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('drag-over'); });
+box.addEventListener('dragleave', () => box.classList.remove('drag-over'));
+box.addEventListener('drop', e => { box.classList.remove('drag-over'); });
+</script>
+{% endblock %}
+{% endblock %}

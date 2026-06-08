@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Register — SmartHire{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-heading">Create Account</div>
+    <p class="auth-sub">Join SmartHire and start matching in minutes</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label><i class="fa-solid fa-user fa-xs"></i> Full Name</label>
+        <input type="text" name="full_name" required placeholder="Jane Wanjiku" autocomplete="name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fa-solid fa-at fa-xs"></i> Username</label>
+          <input type="text" name="username" required placeholder="jane_w" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope fa-xs"></i> Email</label>
+          <input type="email" name="email" required placeholder="jane@email.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-lock fa-xs"></i> Password</label>
+        <input type="password" name="password" required placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-id-badge fa-xs"></i> I Am A</label>
+        <select name="role" required>
+          <option value="">— Select your role —</option>
+          <option value="jobseeker">Job Seeker &nbsp;(looking for work)</option>
+          <option value="employer">Employer &nbsp;(hiring candidates)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">
+        <i class="fa-solid fa-rocket"></i> Create My Account
+      </button>
+    </form>
+
+    <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Login — SmartHire</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <style>
+    body{display:grid;place-items:center;min-height:100vh;background:var(--a-bg)}
+    .login-card{background:var(--a-card);border:1px solid var(--a-border);border-radius:18px;padding:44px 48px;width:100%;max-width:420px;box-shadow:0 12px 40px rgba(42,60,35,.14);position:relative;overflow:hidden}
+    .login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a-accent),var(--a-accent2))}
+    .login-title{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--a-text);margin-bottom:5px}
+    .login-sub{font-size:.85rem;color:var(--a-muted);margin-bottom:28px}
+    .flash{padding:10px 14px;border-radius:8px;font-size:.84rem;margin-bottom:16px;background:rgba(139,58,42,.08);border:1px solid rgba(139,58,42,.2);color:var(--a-danger)}
+  </style>
+</head>
+<body>
+<div class="login-card">
+  <div style="display:flex;align-items:center;gap:9px;margin-bottom:24px">
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#4a7c59,#2d7da8);border-radius:9px;display:grid;place-items:center;color:#fff;font-size:.85rem"><i class="fa-solid fa-bullseye"></i></div>
+    <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#4a7c59">SmartHire</span>
+  </div>
+  <div class="login-title">Admin Access</div>
+  <p class="login-sub">Sign in to manage the platform</p>
+  {% with messages=get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in messages %}<div class="flash"><i class="fa-solid fa-triangle-exclamation"></i> {{ msg }}</div>{% endfor %}
+  {% endwith %}
+  <form method="POST" action="{{ url_for('admin_login') }}">
+    <div class="a-form-group">
+      <label><i class="fa-solid fa-at fa-xs"></i> Username</label>
+      <input type="text" name="username" required placeholder="admin username" autocomplete="username">
+    </div>
+    <div class="a-form-group">
+      <label><i class="fa-solid fa-lock fa-xs"></i> Password</label>
+      <input type="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button type="submit" class="a-btn a-btn-primary" style="width:100%;justify-content:center;padding:11px;margin-top:6px;font-size:.9rem">
+      <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+    </button>
+  </form>
+  <p style="text-align:center;margin-top:18px;font-size:.8rem;color:var(--a-muted)"><a href="{{ url_for('index') }}" style="color:var(--a-accent)"><i class="fa-solid fa-arrow-left"></i> Back to site</a></p>
+</div>
+<script>
+(function(){var s=localStorage.getItem('sh-admin-theme')||'light';document.documentElement.setAttribute('data-theme',s)})();
+</script>
+</body>
+</html>

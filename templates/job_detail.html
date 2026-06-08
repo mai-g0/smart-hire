@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — SmartHire{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div style="max-width:980px;margin:0 auto">
+    <!-- Back Button -->
+    <a href="{{ url_for('browse_jobs') }}" class="btn btn-ghost btn-sm" style="margin-bottom:20px">
+      <i class="fa-solid fa-arrow-left"></i> Back to Jobs
+    </a>
+
+    <!-- Main Job Card -->
+    <div class="card fade-up" style="padding:36px">
+      <div style="display:flex;gap:20px;margin-bottom:28px;align-items:start">
+        <div class="job-company-logo" style="width:80px;height:80px;font-size:2rem">
+          {% if job.company_logo %}
+          <img src="{{ job.company_logo }}" alt="{{ job.company_name }}">
+          {% else %}
+          <i class="fa-solid fa-building"></i>
+          {% endif %}
+        </div>
+        <div style="flex:1">
+          <h1 style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--text-primary);margin-bottom:8px">
+            {{ job.title }}
+            {% if job.is_featured %}
+            <span class="badge badge-active" style="background:var(--terra-500);color:#fff;font-size:.7rem;vertical-align:middle">FEATURED</span>
+            {% endif %}
+          </h1>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+            {% if job.company_id %}
+            <a href="{{ url_for('view_company', company_id=job.company_id) }}" style="font-weight:600;color:var(--accent);font-size:1.05rem">
+              {{ job.company_name }}
+            </a>
+            {% else %}
+            <span style="font-weight:600;font-size:1.05rem">{{ job.employer_name }}</span>
+            {% endif %}
+            <span style="color:var(--text-muted)">•</span>
+            <span style="color:var(--text-secondary)"><i class="fa-solid fa-location-dot"></i> {{ job.location or 'Kenya' }}</span>
+            <span style="color:var(--text-muted)">•</span>
+            <span style="color:var(--text-muted);font-size:.85rem">Posted {{ job.posted_at[:10] }}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            {% if job.job_type %}<span class="job-tag job-tag-type">{{ job.job_type }}</span>{% endif %}
+            {% if job.experience_level %}<span class="job-tag job-tag-exp">{{ job.experience_level }}</span>{% endif %}
+            {% if job.min_salary %}<span class="job-tag job-tag-salary">KES {{ "{:,.0f}".format(job.min_salary) }}{% if job.max_salary %} - {{ "{:,.0f}".format(job.max_salary) }}{% endif %}</span>{% endif %}
+          </div>
+        </div>
+        {% if session.user_id and session.role == 'jobseeker' %}
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-cta"><i class="fa-solid fa-paper-plane"></i> Apply Now</a>
+          <button class="btn btn-secondary" id="saveJobBtn" data-job-id="{{ job.id }}" data-saved="{{ 'true' if is_saved else 'false' }}">
+            <i class="fa-{% if is_saved %}solid{% else %}regular{% endif %} fa-bookmark"></i> {% if is_saved %}Saved{% else %}Save Job{% endif %}
+          </button>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Job Description -->
+      <div style="margin-bottom:32px">
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:12px">Job Description</h3>
+        <div style="color:var(--text-secondary);line-height:1.8;white-space:pre-wrap">{{ job.description }}</div>
+      </div>
+
+      <!-- Required Skills -->
+      <div style="margin-bottom:32px">
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:12px">Required Skills</h3>
+        <div class="skill-tags">
+          {% for skill in job.required_skills.split(',') %}
+          <span class="skill-tag">{{ skill.strip() }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div style="background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;font-size:.9rem">
+          {% if job.salary_range %}<div><strong>Salary Range:</strong><br>{{ job.salary_range }}</div>{% endif %}
+          {% if job.application_deadline %}<div><strong>Deadline:</strong><br>{{ job.application_deadline[:10] }}</div>{% endif %}
+          {% if job.view_count %}<div><strong>Views:</strong><br>{{ job.view_count }} people viewed</div>{% endif %}
+          {% if job.application_count %}<div><strong>Applicants:</strong><br>{{ job.application_count }} applied</div>{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Company Info (if available) -->
+    {% if job.company_id %}
+    <div class="card fade-up fade-up-2" style="margin-top:24px">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fa-solid fa-building card-title-icon"></i> About {{ job.company_name }}</h3>
+        <a href="{{ url_for('view_company', company_id=job.company_id) }}" class="btn btn-ghost btn-sm">View Profile</a>
+      </div>
+      <p style="color:var(--text-secondary);line-height:1.7">{{ job.company_desc or 'No description available.' }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Similar Jobs -->
+    {% if similar_jobs %}
+    <div class="card fade-up fade-up-3" style="margin-top:24px">
+      <h3 class="card-title"><i class="fa-solid fa-briefcase card-title-icon"></i> Similar Jobs</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        {% for sj in similar_jobs %}
+        <a href="{{ url_for('view_job', job_id=sj.id) }}" style="padding:14px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center;transition:all var(--t-fast)">
+          <div>
+            <div style="font-weight:600;color:var(--text-primary);margin-bottom:3px">{{ sj.title }}</div>
+            <div style="font-size:.85rem;color:var(--text-muted)">{{ sj.location or 'Kenya' }} • {{ sj.posted_at[:10] }}</div>
+          </div>
+          <i class="fa-solid fa-arrow-right" style="color:var(--accent)"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+document.getElementById('saveJobBtn')?.addEventListener('click', async function() {
+  const jobId = this.dataset.jobId;
+  const resp = await fetch(`/api/save-job/${jobId}`, {method: 'POST'});
+  const data = await resp.json();
+  const icon = this.querySelector('i');
+  
+  if (data.saved) {
+    icon.className = 'fa-solid fa-bookmark';
+    this.innerHTML = '<i class="fa-solid fa-bookmark"></i> Saved';
+  } else {
+    icon.className = 'fa-regular fa-bookmark';
+    this.innerHTML = '<i class="fa-regular fa-bookmark"></i> Save Job';
+  }
+});
+</script>
+{% endblock %}

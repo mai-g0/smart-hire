@@ -1,0 +1,340 @@
+2026-02-18 01:08:01,096 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.100:5000
+2026-02-18 01:08:01,112 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-02-18 01:08:01,142 [INFO] werkzeug:  * Restarting with stat
+2026-02-18 01:08:05,257 [WARNING] werkzeug:  * Debugger is active!
+2026-02-18 01:08:05,269 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-18 01:08:19,929 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:19] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-02-18 01:08:20,175 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:20] "GET /admin/login HTTP/1.1" 200 -
+2026-02-18 01:08:20,643 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:20] "GET /static/css/admin.css HTTP/1.1" 200 -
+2026-02-18 01:08:34,101 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:34] "GET / HTTP/1.1" 200 -
+2026-02-18 01:08:34,243 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:34] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-18 01:08:34,248 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:08:34] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-18 01:09:44,247 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:09:44] "POST /admin/login HTTP/1.1" 200 -
+2026-02-18 01:09:44,348 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:09:44] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:10:11,268 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:11] "POST /admin/login HTTP/1.1" 200 -
+2026-02-18 01:10:11,320 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:11] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:10:52,705 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:52] "[32mPOST /admin/login HTTP/1.1[0m" 302 -
+2026-02-18 01:10:52,920 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:52] "GET /admin HTTP/1.1" 200 -
+2026-02-18 01:10:53,347 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:53] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:10:53,381 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:10:53] "GET /static/js/admin.js HTTP/1.1" 200 -
+2026-02-18 01:11:10,507 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:10] "GET /admin/audit HTTP/1.1" 200 -
+2026-02-18 01:11:10,713 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:10] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:10,818 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:10] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:11:15,719 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:15] "GET /admin/users HTTP/1.1" 200 -
+2026-02-18 01:11:15,884 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:15] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:15,915 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:15] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:11:21,208 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:21] "GET /admin/jobs HTTP/1.1" 200 -
+2026-02-18 01:11:21,394 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:21] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:21,461 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:21] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:11:24,418 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:24] "GET /admin/payments HTTP/1.1" 200 -
+2026-02-18 01:11:24,596 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:24] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:24,631 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:24] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:11:29,706 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:29] "[35m[1mGET /admin/ai-monitor HTTP/1.1[0m" 500 -
+2026-02-18 01:11:29,840 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:29] "GET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-02-18 01:11:29,883 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:29] "GET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-02-18 01:11:30,546 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:30] "GET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=console.png&s=KAHJBpmrFz4c9u9c5ZhQ HTTP/1.1" 200 -
+2026-02-18 01:11:31,094 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:31] "GET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-02-18 01:11:47,180 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:47] "[35m[1mGET /admin/ai-monitor HTTP/1.1[0m" 500 -
+2026-02-18 01:11:47,278 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:47] "[36mGET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:47,318 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:47] "[36mGET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-18 01:11:47,438 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:47] "[36mGET /admin/ai-monitor?__debugger__=yes&cmd=resource&f=console.png&s=KAHJBpmrFz4c9u9c5ZhQ HTTP/1.1[0m" 304 -
+2026-02-18 01:11:53,137 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:53] "GET /admin/settings HTTP/1.1" 200 -
+2026-02-18 01:11:53,327 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:53] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:11:53,441 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:11:53] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:13:04,449 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:04] "[32mPOST /admin/settings/add-admin HTTP/1.1[0m" 302 -
+2026-02-18 01:13:04,485 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:04] "GET /admin/settings HTTP/1.1" 200 -
+2026-02-18 01:13:04,567 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:04] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:13:04,567 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:04] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:13:16,269 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:16] "POST /admin/settings HTTP/1.1" 200 -
+2026-02-18 01:13:16,336 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:16] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-18 01:13:16,340 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:16] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-18 01:13:29,852 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:29] "GET / HTTP/1.1" 200 -
+2026-02-18 01:13:29,955 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:29] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-18 01:13:29,980 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:29] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-18 01:13:42,448 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:42] "GET /register HTTP/1.1" 200 -
+2026-02-18 01:13:42,619 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:42] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-18 01:13:42,716 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:13:42] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-18 01:14:04,063 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:14:04] "[32mGET /employer/post-job HTTP/1.1[0m" 302 -
+2026-02-18 01:14:04,214 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:14:04] "GET / HTTP/1.1" 200 -
+2026-02-18 01:14:04,376 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:14:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-18 01:14:04,379 [INFO] werkzeug: 127.0.0.1 - - [18/Feb/2026 01:14:04] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-18 07:42:35,439 [INFO] werkzeug: 192.168.1.100 - - [18/Feb/2026 07:42:35] "GET / HTTP/1.1" 200 -
+2026-02-18 07:42:46,780 [INFO] werkzeug: 192.168.1.100 - - [18/Feb/2026 07:42:46] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-02-18 07:42:47,079 [INFO] werkzeug: 192.168.1.100 - - [18/Feb/2026 07:42:47] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-02-18 07:42:47,214 [INFO] werkzeug: 192.168.1.100 - - [18/Feb/2026 07:42:47] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-02-19 07:41:22,517 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 07:41:22] "GET / HTTP/1.1" 200 -
+2026-02-19 07:41:33,090 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 07:41:33] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-02-19 07:41:33,142 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 07:41:33] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-02-19 07:41:33,176 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 07:41:33] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-02-19 07:41:36,150 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 07:41:36] "[33mPOST /boaform/formPing HTTP/1.1[0m" 404 -
+2026-02-19 16:21:34,334 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 16:21:34] "GET / HTTP/1.1" 200 -
+2026-02-19 16:21:50,262 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 16:21:50] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-02-19 16:21:51,421 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 16:21:51] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-02-19 16:21:52,934 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 16:21:52] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-02-19 16:21:58,252 [INFO] werkzeug: 192.168.1.100 - - [19/Feb/2026 16:21:58] "[33mPOST /boaform/admin/formTracert HTTP/1.1[0m" 404 -
+2026-02-19 16:23:01,511 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:01] "GET / HTTP/1.1" 200 -
+2026-02-19 16:23:01,819 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:01] "GET / HTTP/1.1" 200 -
+2026-02-19 16:23:07,637 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:07] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-19 16:23:08,962 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:08] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-19 16:23:11,518 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:11] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-19 16:23:11,657 [INFO] werkzeug: 127.0.0.1 - - [19/Feb/2026 16:23:11] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 11:00:36,220 [INFO] werkzeug: 192.168.1.100 - - [20/Feb/2026 11:00:36] "GET / HTTP/1.1" 200 -
+2026-02-20 11:01:07,108 [INFO] werkzeug: 192.168.1.100 - - [20/Feb/2026 11:01:07] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-02-20 11:01:07,209 [INFO] werkzeug: 192.168.1.100 - - [20/Feb/2026 11:01:07] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-02-20 11:01:07,274 [INFO] werkzeug: 192.168.1.100 - - [20/Feb/2026 11:01:07] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-02-20 11:26:39,048 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:39] "POST /admin/settings HTTP/1.1" 200 -
+2026-02-20 11:26:39,190 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:39] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-20 11:26:39,195 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:39] "GET /static/js/admin.js HTTP/1.1" 200 -
+2026-02-20 11:26:44,196 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:44] "GET /admin HTTP/1.1" 200 -
+2026-02-20 11:26:44,281 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:44] "[36mGET /static/css/admin.css HTTP/1.1[0m" 304 -
+2026-02-20 11:26:44,286 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:26:44] "[36mGET /static/js/admin.js HTTP/1.1[0m" 304 -
+2026-02-20 11:27:21,661 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:27:21] "GET /register HTTP/1.1" 200 -
+2026-02-20 11:27:21,792 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:27:21] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 11:27:21,817 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:27:21] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 11:40:09,907 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\database\\db_init.py', reloading
+2026-02-20 11:40:15,830 [INFO] werkzeug:  * Restarting with stat
+2026-02-20 11:41:36,444 [WARNING] werkzeug:  * Debugger is active!
+2026-02-20 11:41:36,469 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-20 11:46:48,531 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:46:48] "GET /register HTTP/1.1" 200 -
+2026-02-20 11:46:50,107 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:46:50] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 11:46:50,111 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:46:50] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 11:46:59,184 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:46:59] "[32mGET /employer/post-job HTTP/1.1[0m" 302 -
+2026-02-20 11:46:59,724 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:46:59] "GET / HTTP/1.1" 200 -
+2026-02-20 11:47:00,121 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:47:00] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 11:47:00,202 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:47:00] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 11:59:03,485 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:59:03] "GET /register HTTP/1.1" 200 -
+2026-02-20 11:59:05,172 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:59:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 11:59:05,173 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 11:59:05] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:02:54,502 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:02:54] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-02-20 12:02:54,588 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:02:54] "GET /login HTTP/1.1" 200 -
+2026-02-20 12:02:54,751 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:02:54] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:02:54,755 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:02:54] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:03:11,651 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:11] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-02-20 12:03:11,729 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:11] "GET /employer/dashboard HTTP/1.1" 200 -
+2026-02-20 12:03:11,847 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:11] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:03:11,850 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:11] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:03:20,439 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:20] "GET /employer/post-job HTTP/1.1" 200 -
+2026-02-20 12:03:20,537 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:20] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:03:20,545 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:03:20] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:47:57,097 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:47:57] "[32mPOST /employer/post-job HTTP/1.1[0m" 302 -
+2026-02-20 12:47:57,188 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:47:57] "GET /employer/dashboard HTTP/1.1" 200 -
+2026-02-20 12:47:57,346 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:47:57] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:47:57,349 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:47:57] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:48:18,697 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:18] "GET /employer/dashboard HTTP/1.1" 200 -
+2026-02-20 12:48:18,775 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:18] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:48:18,791 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:18] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:48:22,934 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:22] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-02-20 12:48:23,004 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:23] "GET / HTTP/1.1" 200 -
+2026-02-20 12:48:23,123 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:23] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:48:23,126 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:23] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:48:26,161 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:26] "GET /login HTTP/1.1" 200 -
+2026-02-20 12:48:26,245 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:26] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:48:26,264 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:26] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:48:32,385 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:32] "GET /register HTTP/1.1" 200 -
+2026-02-20 12:48:32,475 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:32] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:48:32,487 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:48:32] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:49:32,339 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:32] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-02-20 12:49:32,523 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:32] "GET /login HTTP/1.1" 200 -
+2026-02-20 12:49:32,757 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:32] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:49:32,765 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:32] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:49:40,801 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:40] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-02-20 12:49:41,082 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:41] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:49:41,277 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:41] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:49:41,339 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:41] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:49:45,714 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:45] "GET /jobseeker/upload-cv HTTP/1.1" 200 -
+2026-02-20 12:49:45,838 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:45] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:49:45,963 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:49:45] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:51:06,555 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:51:06] "[32mPOST /jobseeker/upload-cv HTTP/1.1[0m" 302 -
+2026-02-20 12:51:06,721 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:51:06] "GET /jobseeker/view-cv HTTP/1.1" 200 -
+2026-02-20 12:51:06,803 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:51:06] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:51:06,811 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:51:06] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:53:45,168 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:45] "GET /jobseeker/upload-cv HTTP/1.1" 200 -
+2026-02-20 12:53:45,263 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:45] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:53:45,529 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:45] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:53:52,234 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:52] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:53:52,304 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:52] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-20 12:53:52,313 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:53:52] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-20 12:54:52,261 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:54:52] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:55:00,926 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:55:00] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:55:02,614 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:55:02] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:55:05,404 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:55:05] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-20 12:55:43,406 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 12:55:43] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-21 13:20:38,520 [INFO] werkzeug: 192.168.1.100 - - [21/Feb/2026 13:20:38] "GET / HTTP/1.1" 200 -
+2026-02-21 13:20:50,850 [INFO] werkzeug: 192.168.1.100 - - [21/Feb/2026 13:20:50] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-02-21 13:20:54,231 [INFO] werkzeug: 192.168.1.100 - - [21/Feb/2026 13:20:54] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-02-21 13:20:54,648 [INFO] werkzeug: 192.168.1.100 - - [21/Feb/2026 13:20:54] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-02-21 19:09:16,338 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 19:09:16] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-02-21 19:09:16,663 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 19:09:16] "GET /admin/login HTTP/1.1" 200 -
+2026-02-21 20:49:56,172 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:49:56] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-21 20:50:00,706 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:00] "GET /jobseeker/dashboard HTTP/1.1" 200 -
+2026-02-21 20:50:00,791 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:00] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-21 20:50:00,794 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:00] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-21 20:50:05,966 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:05] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-02-21 20:50:05,997 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:05] "GET / HTTP/1.1" 200 -
+2026-02-21 20:50:06,092 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:06] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-21 20:50:06,095 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 20:50:06] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-21 21:06:24,563 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\models\\cv_extractor.py', reloading
+2026-02-21 21:06:45,054 [INFO] werkzeug:  * Restarting with stat
+2026-02-21 21:14:58,486 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.100:5000
+2026-02-21 21:14:58,488 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-02-21 21:14:58,555 [INFO] werkzeug:  * Restarting with stat
+2026-02-21 21:15:08,497 [WARNING] werkzeug:  * Debugger is active!
+2026-02-21 21:15:08,520 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-21 21:23:12,036 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:12] "GET / HTTP/1.1" 200 -
+2026-02-21 21:23:13,272 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:13] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-21 21:23:13,358 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:13] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-21 21:23:32,857 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:32] "GET / HTTP/1.1" 200 -
+2026-02-21 21:23:33,057 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:33] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-21 21:23:33,173 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:33] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-21 21:23:43,037 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:43] "GET /admin/login HTTP/1.1" 200 -
+2026-02-21 21:23:43,720 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:43] "GET /static/css/admin.css HTTP/1.1" 200 -
+2026-02-21 21:23:54,755 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:54] "GET / HTTP/1.1" 200 -
+2026-02-21 21:23:56,838 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-21 21:23:57,205 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:23:57] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-21 21:24:49,940 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:24:49] "GET / HTTP/1.1" 200 -
+2026-02-21 21:24:50,369 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:24:50] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-21 21:24:51,163 [INFO] werkzeug: 127.0.0.1 - - [21/Feb/2026 21:24:51] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-22 13:50:55,671 [INFO] werkzeug: 192.168.1.100 - - [22/Feb/2026 13:50:55] "GET / HTTP/1.1" 200 -
+2026-02-23 01:43:40,950 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 01:43:40] "GET / HTTP/1.1" 200 -
+2026-02-23 01:43:41,197 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 01:43:41] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 01:43:41,197 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 01:43:41] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 01:43:51,332 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 01:43:51] "GET /admin/login HTTP/1.1" 200 -
+2026-02-23 01:50:52,366 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\models\\matcher.py', reloading
+2026-02-23 01:50:58,450 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 01:51:41,651 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 01:51:41,667 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 01:55:04,940 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\database\\db_enhanced.py', reloading
+2026-02-23 01:55:12,808 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 01:55:24,334 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 01:55:24,354 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 02:10:06,207 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.100:5000
+2026-02-23 02:10:06,208 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-02-23 02:10:06,214 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 02:10:13,104 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 02:10:13,125 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 02:10:51,579 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:10:51] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:10:52,045 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:10:52] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-02-23 02:10:52,162 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:10:52] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-02-23 02:10:52,415 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:10:52] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1" 200 -
+2026-02-23 02:10:53,024 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:10:53] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-02-23 02:11:10,344 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:10] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:11:10,445 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:10] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:11:10,455 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:10] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:11:10,721 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:10] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:11:15,250 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:15] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:11:15,392 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:15] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:11:15,422 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:15] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:11:15,781 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:15] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:11:17,243 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:17] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:11:17,349 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:17] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:11:17,367 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:17] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:11:17,654 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:17] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:11:18,748 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:11:18,836 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:18] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:11:18,885 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:18] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:11:19,115 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:19] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:11:46,802 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:46] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:11:46,983 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:46] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:11:47,122 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:47] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:11:48,746 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:48] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:11:49,485 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:11:49] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-02-23 02:36:55,568 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:36:55] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:36:55,763 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:36:55] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:36:55,841 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:36:55] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:36:56,308 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:36:56] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 02:37:05,004 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:37:05] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-23 02:37:05,100 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:37:05] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-02-23 02:37:05,142 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:37:05] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-02-23 02:37:05,489 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 02:37:05] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=KCy6Y0MDgBrxEwYDVpFz HTTP/1.1[0m" 304 -
+2026-02-23 11:05:30,982 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\models\\cv_extractor.py', reloading
+2026-02-23 11:05:35,446 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 11:05:42,281 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 11:05:42,294 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 11:12:17,877 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.100:5000
+2026-02-23 11:12:17,878 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-02-23 11:12:17,881 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 11:12:22,883 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 11:12:22,896 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 11:15:47,232 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:15:47] "GET / HTTP/1.1" 200 -
+2026-02-23 11:15:47,717 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:15:47] "GET /static/css/vibrant.css HTTP/1.1" 200 -
+2026-02-23 11:15:47,879 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:15:47] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-23 11:15:47,983 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:15:47] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-23 11:17:27,472 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:27] "GET / HTTP/1.1" 200 -
+2026-02-23 11:17:27,619 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:27] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:27,833 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:27] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:27,909 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:27] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:17:32,485 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:32] "GET /jobs HTTP/1.1" 200 -
+2026-02-23 11:17:32,635 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:32] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:32,690 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:32] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:32,703 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:32] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:17:42,734 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:42] "GET /pricing HTTP/1.1" 200 -
+2026-02-23 11:17:42,867 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:42] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:42,890 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:42] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:17:42,945 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:17:42] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:19:53,171 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:19:53] "[32mPOST /payment/initiate HTTP/1.1[0m" 302 -
+2026-02-23 11:19:53,286 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:19:53] "GET /login HTTP/1.1" 200 -
+2026-02-23 11:19:53,489 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:19:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:19:53,533 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:19:53] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:19:53,588 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:19:53] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:23:46,964 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:23:46] "GET / HTTP/1.1" 200 -
+2026-02-23 11:23:47,225 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:23:47] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:23:47,262 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:23:47] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:23:47,322 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:23:47] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:26:53,509 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:26:53] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:26:53,782 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:26:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:26:56,288 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:26:56] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-02-23 11:27:29,221 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:29] "GET / HTTP/1.1" 200 -
+2026-02-23 11:27:29,398 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:29] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-23 11:27:29,536 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:29] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-23 11:27:29,656 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:29] "GET /static/css/vibrant.css HTTP/1.1" 200 -
+2026-02-23 11:27:29,754 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:29] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-02-23 11:27:40,721 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:27:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-23 11:43:51,135 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Administrator\\Desktop\\smarthire\\database\\db_enhanced.py', reloading
+2026-02-23 11:43:56,998 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 11:44:06,241 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 11:44:06,252 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 11:49:19,798 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.100:5000
+2026-02-23 11:49:19,804 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-02-23 11:49:19,850 [INFO] werkzeug:  * Restarting with stat
+2026-02-23 11:49:29,242 [WARNING] werkzeug:  * Debugger is active!
+2026-02-23 11:49:29,256 [INFO] werkzeug:  * Debugger PIN: 124-914-119
+2026-02-23 11:50:35,765 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:50:35] "GET / HTTP/1.1" 200 -
+2026-02-23 11:50:37,295 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:50:37] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-23 11:50:37,313 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:50:37] "GET /static/css/vibrant.css HTTP/1.1" 200 -
+2026-02-23 11:50:37,326 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:50:37] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-23 11:51:06,278 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:06] "GET / HTTP/1.1" 200 -
+2026-02-23 11:51:06,408 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:06] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-02-23 11:51:06,561 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:06] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-02-23 11:51:06,579 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:06] "GET /static/css/vibrant.css HTTP/1.1" 200 -
+2026-02-23 11:51:08,810 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-23 11:51:15,269 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:15] "GET /jobs HTTP/1.1" 200 -
+2026-02-23 11:51:15,388 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:15] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:15,404 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:15] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:51:15,411 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:15] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:31,860 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:31] "GET /jobs?category=admin-office HTTP/1.1" 200 -
+2026-02-23 11:51:32,022 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:32] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:32,076 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:32] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:51:32,090 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:32] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:50,815 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:50] "GET /pricing HTTP/1.1" 200 -
+2026-02-23 11:51:51,587 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:51] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:51,740 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:51] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:51:51,768 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:51:51] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -
+2026-02-23 11:52:08,398 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:52:08] "GET /register HTTP/1.1" 200 -
+2026-02-23 11:52:10,068 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:52:10] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-02-23 11:52:10,169 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:52:10] "[36mGET /static/css/vibrant.css HTTP/1.1[0m" 304 -
+2026-02-23 11:52:10,295 [INFO] werkzeug: 127.0.0.1 - - [23/Feb/2026 11:52:10] "[36mGET /static/js/script.js HTTP/1.1[0m" 304 -

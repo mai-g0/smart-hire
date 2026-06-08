@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block page_title %}Job Management{% endblock %}
+{% block content %}
+<div class="a-card">
+  <div class="a-card-header">
+    <div class="a-card-title"><i class="fa-solid fa-briefcase"></i> All Job Postings</div>
+    <span style="font-size:.84rem;color:var(--a-muted)">{{ jobs|length }} jobs</span>
+  </div>
+  <form method="GET">
+    <div class="filter-bar">
+      <input class="filter-input" name="q" value="{{ search }}" placeholder="🔍  Search job title, description…">
+      <select class="filter-select" name="status"><option value="">All statuses</option><option value="active" {% if status_f=='active' %}selected{% endif %}>Active</option><option value="closed" {% if status_f=='closed' %}selected{% endif %}>Closed</option></select>
+      <button type="submit" class="a-btn a-btn-primary">Search</button>
+      <a href="{{ url_for('admin_jobs') }}" class="a-btn a-btn-ghost">Clear</a>
+    </div>
+  </form>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>Job Title</th><th>Employer</th><th>Location</th><th>Type</th><th>Posted</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for j in jobs %}
+        <tr>
+          <td><strong>{{ j.title }}</strong></td>
+          <td>{{ j.employer_name }}</td>
+          <td style="font-size:.82rem">{{ j.location or '—' }}</td>
+          <td><span style="font-size:.78rem">{{ j.job_type or '—' }}</span></td>
+          <td style="font-size:.78rem;white-space:nowrap">{{ j.posted_at[:10] }}</td>
+          <td><span class="a-badge a-badge-{{ j.status }}">{{ j.status }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_job_toggle', job_id=j.id) }}" style="display:inline">
+              <button type="submit" class="a-btn a-btn-secondary a-btn-sm">{{ 'Close' if j.status=='active' else 'Activate' }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('admin_job_delete', job_id=j.id) }}" style="display:inline">
+              <button type="submit" class="a-btn a-btn-danger a-btn-sm" data-confirm="Delete job '{{ j.title }}'?"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;padding:28px;color:var(--a-muted)">No jobs found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

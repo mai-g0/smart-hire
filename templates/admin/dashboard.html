@@ -1,0 +1,91 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stat cards -->
+<div class="a-stats-grid">
+  <div class="a-stat"><div class="a-stat-icon icon-sage"><i class="fa-solid fa-users"></i></div><div class="a-stat-label">Total Users</div><div class="a-stat-num">{{ stats.users }}</div><div class="a-stat-sub">registered accounts</div></div>
+  <div class="a-stat"><div class="a-stat-icon icon-ocean"><i class="fa-solid fa-briefcase"></i></div><div class="a-stat-label">Jobs Posted</div><div class="a-stat-num">{{ stats.jobs }}</div><div class="a-stat-sub">all time</div></div>
+  <div class="a-stat"><div class="a-stat-icon icon-sand"><i class="fa-solid fa-file-signature"></i></div><div class="a-stat-label">Applications</div><div class="a-stat-num">{{ stats.applications }}</div><div class="a-stat-sub">total submitted</div></div>
+  <div class="a-stat"><div class="a-stat-icon icon-terra"><i class="fa-solid fa-coins"></i></div><div class="a-stat-label">Revenue</div><div class="a-stat-num">{{ "KES {:,.0f}".format(stats.revenue) }}</div><div class="a-stat-sub">{{ stats.active_subs }} active subs</div></div>
+</div>
+
+<!-- Charts -->
+<div class="charts-row">
+  <div class="a-card">
+    <div class="a-card-title"><i class="fa-solid fa-chart-line"></i> User Signups (7 days)</div>
+    <div class="chart-wrap"><canvas id="signupsChart" data-values='{{ signups_chart }}'></canvas></div>
+  </div>
+  <div class="a-card">
+    <div class="a-card-title"><i class="fa-solid fa-chart-bar"></i> Revenue (7 days)</div>
+    <div class="chart-wrap"><canvas id="revenueChart" data-values='{{ revenue_chart }}'></canvas></div>
+  </div>
+</div>
+
+<!-- Recent users + payments -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+  <div class="a-card">
+    <div class="a-card-header">
+      <div class="a-card-title"><i class="fa-solid fa-user-plus"></i> Recent Users</div>
+      <a href="{{ url_for('admin_users') }}" class="a-btn a-btn-ghost a-btn-sm">View all</a>
+    </div>
+    <div class="a-table-wrap">
+      <table class="a-table">
+        <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for u in recent_users %}
+          <tr>
+            <td><strong>{{ u.full_name }}</strong><br><span style="font-size:.76rem;color:var(--a-muted)">{{ u.email }}</span></td>
+            <td><span class="a-badge a-badge-info">{{ u.role }}</span></td>
+            <td><span class="a-badge a-badge-{{ 'success' if u.status=='active' else 'danger' }}">{{ u.status }}</span></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" style="text-align:center;color:var(--a-muted);padding:20px">No users yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="a-card">
+    <div class="a-card-header">
+      <div class="a-card-title"><i class="fa-solid fa-credit-card"></i> Recent Payments</div>
+      <a href="{{ url_for('admin_payments') }}" class="a-btn a-btn-ghost a-btn-sm">View all</a>
+    </div>
+    <div class="a-table-wrap">
+      <table class="a-table">
+        <thead><tr><th>User</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for p in recent_pays %}
+          <tr>
+            <td>{{ p.full_name }}<br><span style="font-size:.74rem;color:var(--a-muted)">{{ p.plan }}</span></td>
+            <td><strong>KES {{ "{:,.0f}".format(p.amount) }}</strong></td>
+            <td><span class="a-badge a-badge-{{ p.status }}">{{ p.status }}</span></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" style="text-align:center;color:var(--a-muted);padding:20px">No payments yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- AI Status -->
+<div class="a-card" style="margin-top:0">
+  <div class="a-card-header">
+    <div class="a-card-title"><i class="fa-solid fa-brain"></i> AI Engine Status</div>
+    <a href="{{ url_for('admin_ai_monitor') }}" class="a-btn a-btn-secondary a-btn-sm">Full Monitor</a>
+  </div>
+  {% if last_ai_test %}
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span class="a-badge a-badge-{{ last_ai_test.status }}"><i class="fa-solid fa-{{ 'circle-check' if last_ai_test.status=='pass' else 'circle-xmark' }}"></i> {{ last_ai_test.status }}</span>
+      <span style="font-size:.84rem;color:var(--a-text2)">{{ last_ai_test.test_name }}</span>
+      <span style="font-size:.78rem;color:var(--a-muted);margin-left:auto">{{ last_ai_test.created_at }}</span>
+    </div>
+  {% else %}
+    <p style="color:var(--a-muted);font-size:.84rem">No AI tests run yet. <a href="{{ url_for('admin_ai_monitor') }}" style="color:var(--a-accent)">Run tests →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

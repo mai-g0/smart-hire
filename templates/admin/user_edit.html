@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% block title %}Edit User{% endblock %}
+{% block page_title %}Edit User{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start">
+  <!-- Edit form -->
+  <div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-user-pen"></i> User Details</div>
+      <form method="POST">
+        <input type="hidden" name="action" value="update">
+        <div class="a-form-group"><label>Full Name</label><input type="text" name="full_name" value="{{ user.full_name or '' }}" required></div>
+        <div class="a-form-group"><label>Phone</label><input type="text" name="phone" value="{{ user.phone or '' }}" placeholder="+254..."></div>
+        <div class="a-form-group"><label>Status</label>
+          <select name="status">
+            <option value="active"    {% if user.status=='active' %}selected{% endif %}>Active</option>
+            <option value="suspended" {% if user.status=='suspended' %}selected{% endif %}>Suspended</option>
+            <option value="banned"    {% if user.status=='banned' %}selected{% endif %}>Banned</option>
+          </select>
+        </div>
+        <button type="submit" class="a-btn a-btn-primary" style="width:100%;justify-content:center">Save Changes</button>
+      </form>
+    </div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-key"></i> Reset Password</div>
+      <form method="POST">
+        <input type="hidden" name="action" value="reset_password">
+        <div class="a-form-group"><label>New Password</label><input type="password" name="new_password" placeholder="Min 6 chars" minlength="6" required></div>
+        <button type="submit" class="a-btn a-btn-secondary" style="width:100%;justify-content:center">Reset Password</button>
+      </form>
+    </div>
+    {% if session.admin_role == 'superadmin' %}
+    <div class="a-card">
+      <div class="a-card-title" style="color:var(--a-danger)"><i class="fa-solid fa-trash"></i> Danger Zone</div>
+      <form method="POST">
+        <input type="hidden" name="action" value="delete">
+        <button type="submit" class="a-btn a-btn-danger" style="width:100%;justify-content:center"
+          data-confirm="Permanently delete {{ user.full_name }}? This cannot be undone.">
+          <i class="fa-solid fa-trash"></i> Delete User
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- User data -->
+  <div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-circle-info"></i> Account Info</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.84rem">
+        <div><div style="color:var(--a-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Username</div><strong>{{ user.username }}</strong></div>
+        <div><div style="color:var(--a-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Email</div>{{ user.email }}</div>
+        <div><div style="color:var(--a-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Role</div><span class="a-badge a-badge-info">{{ user.role }}</span></div>
+        <div><div style="color:var(--a-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">Joined</div>{{ user.created_at[:10] }}</div>
+      </div>
+    </div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-file-user"></i> CVs ({{ cvs|length }})</div>
+      {% for cv in cvs %}<div style="padding:9px 0;border-bottom:1px solid var(--a-border);font-size:.84rem"><i class="fa-solid fa-file-lines" style="color:var(--a-accent)"></i> {{ cv.filename }} <span style="color:var(--a-muted);font-size:.76rem">{{ cv.uploaded_at[:10] }}</span></div>{% else %}<p style="color:var(--a-muted);font-size:.84rem">No CVs uploaded</p>{% endfor %}
+    </div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-file-signature"></i> Applications ({{ apps|length }})</div>
+      {% for a in apps %}<div style="padding:9px 0;border-bottom:1px solid var(--a-border);font-size:.84rem;display:flex;justify-content:space-between"><span>{{ a.title }}</span><span class="a-badge a-badge-{{ 'success' if a.match_score>=70 else 'warning' if a.match_score>=45 else 'danger' }}">{{ a.match_score }}%</span></div>{% else %}<p style="color:var(--a-muted);font-size:.84rem">No applications</p>{% endfor %}
+    </div>
+    <div class="a-card">
+      <div class="a-card-title"><i class="fa-solid fa-credit-card"></i> Payments ({{ pays|length }})</div>
+      {% for p in pays %}<div style="padding:9px 0;border-bottom:1px solid var(--a-border);font-size:.84rem;display:flex;justify-content:space-between"><span>KES {{ "{:,.0f}".format(p.amount) }} — {{ p.plan }}</span><span class="a-badge a-badge-{{ p.status }}">{{ p.status }}</span></div>{% else %}<p style="color:var(--a-muted);font-size:.84rem">No payments</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard — SmartHire{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1><i class="fa-solid fa-building text-accent"></i> &nbsp;{{ session.full_name }}</h1>
+    <p>Manage job postings and review AI-ranked candidates</p>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row fade-up">
+    <div class="stat-card">
+      <div class="stat-card-label"><i class="fa-solid fa-briefcase fa-xs"></i> Total Jobs</div>
+      <div class="stat-card-num">{{ jobs_with_count|length }}</div>
+      <div class="stat-card-sub">job postings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label"><i class="fa-solid fa-circle-check fa-xs"></i> Active</div>
+      <div class="stat-card-num">
+        {% set active = namespace(n=0) %}
+        {% for item in jobs_with_count %}{% if item.job.status == 'active' %}{% set active.n = active.n + 1 %}{% endif %}{% endfor %}
+        {{ active.n }}
+      </div>
+      <div class="stat-card-sub">open positions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label"><i class="fa-solid fa-users fa-xs"></i> Applicants</div>
+      <div class="stat-card-num">
+        {% set total_apps = namespace(n=0) %}
+        {% for item in jobs_with_count %}{% set total_apps.n = total_apps.n + item.count %}{% endfor %}
+        {{ total_apps.n }}
+      </div>
+      <div class="stat-card-sub">total applications</div>
+    </div>
+  </div>
+
+  <!-- Jobs Table -->
+  <div class="glass-card fade-up fade-up-2">
+    <div class="card-header-row">
+      <div class="card-title">
+        <span class="card-title-icon"><i class="fa-solid fa-list-check"></i></span>
+        Job Postings
+      </div>
+      <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-plus"></i> Post New Job
+      </a>
+    </div>
+
+    {% if jobs_with_count %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Applicants</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in jobs_with_count %}
+            {% set job = item.job %}
+            <tr>
+              <td><strong style="color:var(--text-primary);">{{ job.title }}</strong></td>
+              <td>{{ job.location or '—' }}</td>
+              <td>{{ job.job_type or '—' }}</td>
+              <td>
+                <span style="color:var(--accent);font-weight:700;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.04em;">{{ item.count }}</span>
+              </td>
+              <td><span class="badge badge-{{ job.status }}">{{ job.status }}</span></td>
+              <td>
+                <a href="{{ url_for('view_candidates', job_id=job.id) }}" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-users"></i> View Candidates
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <p>No jobs posted yet. Create your first job posting to start receiving AI-ranked candidates.</p>
+        <a href="{{ url_for('post_job') }}" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i> Post Your First Job
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

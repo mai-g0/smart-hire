@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block title %}Users{% endblock %}
+{% block page_title %}User Management{% endblock %}
+{% block content %}
+<div class="a-card">
+  <div class="a-card-header">
+    <div class="a-card-title"><i class="fa-solid fa-users"></i> All Users</div>
+    <span style="font-size:.84rem;color:var(--a-muted)">{{ users|length }} results</span>
+  </div>
+  <form method="GET" action="{{ url_for('admin_users') }}">
+    <div class="filter-bar">
+      <input class="filter-input" name="q" value="{{ search }}" placeholder="🔍  Search name, email, username…">
+      <select class="filter-select" name="role"><option value="">All roles</option><option value="jobseeker" {% if role_f=='jobseeker' %}selected{% endif %}>Job Seeker</option><option value="employer" {% if role_f=='employer' %}selected{% endif %}>Employer</option></select>
+      <select class="filter-select" name="status"><option value="">All statuses</option><option value="active" {% if status_f=='active' %}selected{% endif %}>Active</option><option value="suspended" {% if status_f=='suspended' %}selected{% endif %}>Suspended</option></select>
+      <button type="submit" class="a-btn a-btn-primary">Search</button>
+      <a href="{{ url_for('admin_users') }}" class="a-btn a-btn-ghost">Clear</a>
+    </div>
+  </form>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td style="color:var(--a-muted)">{{ u.id }}</td>
+          <td><strong>{{ u.full_name }}</strong><br><span style="font-size:.76rem;color:var(--a-muted)">@{{ u.username }}</span></td>
+          <td style="font-size:.82rem">{{ u.email }}</td>
+          <td><span class="a-badge a-badge-info">{{ u.role }}</span></td>
+          <td><span class="a-badge a-badge-{{ 'success' if u.status=='active' else 'danger' }}">{{ u.status }}</span></td>
+          <td style="font-size:.78rem;white-space:nowrap">{{ u.created_at[:10] }}</td>
+          <td><a href="{{ url_for('admin_user_edit', uid=u.id) }}" class="a-btn a-btn-secondary a-btn-sm"><i class="fa-solid fa-pen"></i> Edit</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;padding:28px;color:var(--a-muted)">No users found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

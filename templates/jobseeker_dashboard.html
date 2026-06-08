@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SmartHire{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1><i class="fa-solid fa-wave-square text-accent"></i> &nbsp;Hey, {{ session.full_name }}!</h1>
+    <p>Your personalised AI job recommendations &mdash; sorted by match score</p>
+  </div>
+
+  <!-- CV Status Card -->
+  <div class="glass-card fade-up">
+    <div class="card-header-row">
+      <div class="card-title">
+        <span class="card-title-icon"><i class="fa-solid fa-file-user"></i></span>
+        Your CV
+      </div>
+      <a href="{{ url_for('upload_cv') }}" class="btn btn-secondary btn-sm">
+        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        {% if cv %}Replace CV{% else %}Upload CV{% endif %}
+      </a>
+    </div>
+
+    {% if cv %}
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="badge badge-active"><i class="fa-solid fa-circle-check"></i> Active</span>
+        <span style="font-size:0.85rem;color:var(--text-muted);">{{ cv.filename }}</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);margin-left:auto;">Uploaded {{ cv.uploaded_at }}</span>
+      </div>
+
+      {% if cv.extracted_skills %}
+        <div>
+          <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">
+            <i class="fa-solid fa-microchip text-accent"></i> &nbsp;Detected Skills
+          </p>
+          <div class="skill-tags">
+            {% for skill in cv.extracted_skills.split(', ') %}
+              <span class="skill-tag">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
+        <p>No CV uploaded yet. Upload one to unlock AI job matching.</p>
+        <a href="{{ url_for('upload_cv') }}" class="btn btn-primary">
+          <i class="fa-solid fa-upload"></i> Upload Your CV
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Recommended Jobs -->
+  {% if cv %}
+  <div class="glass-card fade-up fade-up-2">
+    <div class="card-header-row">
+      <div class="card-title">
+        <span class="card-title-icon"><i class="fa-solid fa-briefcase"></i></span>
+        Recommended Jobs
+      </div>
+      <span style="font-size:0.8rem;color:var(--text-muted);">{{ jobs|length }} matches found</span>
+    </div>
+
+    {% if jobs %}
+      <div class="jobs-list">
+        {% for job in jobs %}
+          <div class="job-item">
+            <div class="job-top">
+              <div style="flex:1;min-width:0;">
+                <h4>{{ job.title }}</h4>
+                <div class="job-meta">
+                  {% if job.location %}
+                    <span class="job-meta-item"><i class="fa-solid fa-location-dot"></i> {{ job.location }}</span>
+                  {% endif %}
+                  {% if job.job_type %}
+                    <span class="job-meta-item"><i class="fa-solid fa-clock"></i> {{ job.job_type }}</span>
+                  {% endif %}
+                  {% if job.salary_range %}
+                    <span class="job-meta-item"><i class="fa-solid fa-money-bill"></i> {{ job.salary_range }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="score-badge {% if job.score >= 70 %}score-high{% elif job.score >= 45 %}score-mid{% else %}score-low{% endif %}">
+                {{ job.score }}%
+                <small>match</small>
+              </div>
+            </div>
+            <p class="job-desc">{{ job.description[:220] }}{% if job.description|length > 220 %}…{% endif %}</p>
+            <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-paper-plane"></i> Apply Now
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <p>No active jobs available yet. Check back soon!</p>
+      </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

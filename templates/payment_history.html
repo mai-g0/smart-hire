@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Payment History — SmartHire{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div class="page-header">
+    <h1><i class="fa-solid fa-receipt text-accent"></i> &nbsp;Payment History</h1>
+    <p>View all your transactions and subscription details</p>
+  </div>
+
+  {% if subscription %}
+  <div class="card fade-up">
+    <div class="card-header">
+      <div class="card-title"><i class="fa-solid fa-crown card-title-icon"></i> Active Subscription</div>
+      <span class="badge badge-{{ subscription.status }}">{{ subscription.status }}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;font-size:.875rem">
+      <div><div style="color:var(--text-muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Plan</div><strong>{{ plans[subscription.plan].name }}</strong></div>
+      <div><div style="color:var(--text-muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Started</div>{{ subscription.starts_at[:10] if subscription.starts_at else '—' }}</div>
+      <div><div style="color:var(--text-muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Expires</div>{{ subscription.expires_at[:10] if subscription.expires_at else '—' }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card fade-up fade-up-2">
+    <div class="card-title"><i class="fa-solid fa-list card-title-icon"></i> Transaction History</div>
+    {% if payments %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Reference</th><th>Plan</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for p in payments %}
+            <tr>
+              <td style="font-family:monospace;font-size:.78rem">{{ p.reference }}</td>
+              <td><span class="badge badge-info">{{ p.plan }}</span></td>
+              <td><strong>{{ p.currency }} {{ "{:,.0f}".format(p.amount) }}</strong></td>
+              <td style="font-size:.82rem">{{ p.channel or 'card' }}</td>
+              <td style="font-size:.82rem;white-space:nowrap">{{ p.created_at[:10] }}</td>
+              <td><span class="badge badge-{{ p.status }}">{{ p.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-receipt"></i></div>
+        <p>No payment history yet</p>
+        <a href="{{ url_for('pricing') }}" class="btn btn-primary">View Plans</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

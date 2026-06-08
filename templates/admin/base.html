@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} — SmartHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark"><i class="fa-solid fa-bullseye"></i></div>
+      <span class="sidebar-logo-text">SmartHire</span>
+    </div>
+    <div class="sidebar-role">
+      <i class="fa-solid fa-shield-halved"></i>
+      {{ session.admin_role or 'moderator' }}
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="{{ url_for('admin_audit') }}" class="nav-item"><i class="fa-solid fa-scroll"></i> Audit Log</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Management</div>
+        <a href="{{ url_for('admin_users') }}" class="nav-item"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="{{ url_for('admin_jobs') }}" class="nav-item"><i class="fa-solid fa-briefcase"></i> Jobs</a>
+        <a href="{{ url_for('admin_payments') }}" class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Intelligence</div>
+        <a href="{{ url_for('admin_ai_monitor') }}" class="nav-item"><i class="fa-solid fa-brain"></i> AI Monitor</a>
+      </div>
+      {% if session.admin_role == 'superadmin' %}
+      <div class="nav-section">
+        <div class="nav-section-label">System</div>
+        <a href="{{ url_for('admin_settings') }}" class="nav-item"><i class="fa-solid fa-sliders"></i> Settings</a>
+      </div>
+      {% endif %}
+      <div class="nav-section">
+        <div class="nav-section-label">Site</div>
+        <a href="{{ url_for('index') }}" class="nav-item" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
+        <a href="{{ url_for('logout') }}" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-avatar">{{ (session.full_name or 'A')[0] }}</div>
+      <div><div class="sidebar-username">{{ session.full_name }}</div>
+      <div class="sidebar-role-tag">{{ session.admin_role }}</div></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="topbar-btn" id="sidebarToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <h1 class="topbar-title">{% block page_title %}Dashboard{% endblock %}</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="adminThemeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="{{ url_for('index') }}" class="topbar-btn" title="View site" target="_blank"><i class="fa-solid fa-external-link-alt"></i></a>
+      </div>
+    </header>
+
+    <!-- Flash messages as toasts -->
+    <div class="toast-container">
+      {% with messages=get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+          <div class="toast toast-{{ 'success' if cat=='success' else 'error' if cat=='error' else 'info' }}">
+            <i class="fa-solid {{ 'fa-circle-check' if cat=='success' else 'fa-circle-xmark' if cat=='error' else 'fa-circle-info' }}"></i>
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+
+    <main class="admin-content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block title %}AI Monitor{% endblock %}
+{% block page_title %}AI Engine Monitor{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px">
+  <div class="ai-metric"><div class="ai-metric-val">{{ avg_score }}</div><div class="ai-metric-label">Avg Score</div></div>
+  <div class="ai-metric"><div class="ai-metric-val">{{ avg_ms }}</div><div class="ai-metric-label">Avg Time (ms)</div></div>
+  {% for s in stats %}
+  <div class="ai-metric"><div class="ai-metric-val">{{ s.cnt }}</div><div class="ai-metric-label">{{ s.status }}</div></div>
+  {% endfor %}
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start">
+  <div class="a-card">
+    <div class="a-card-header">
+      <div class="a-card-title"><i class="fa-solid fa-list-check"></i> Recent Tests</div>
+      <form method="POST" action="{{ url_for('admin_ai_run_tests') }}" style="display:inline">
+        <button type="submit" class="a-btn a-btn-primary a-btn-sm"><i class="fa-solid fa-play"></i> Run All Tests</button>
+      </form>
+    </div>
+    {% for t in tests %}
+    <div class="ai-test-item">
+      <div class="ai-test-name">{{ t.test_name }}</div>
+      <div class="ai-test-details">{{ t.details }}</div>
+      <span class="a-badge a-badge-{{ t.status }}">{{ t.status }}</span>
+      {% if t.score %}<span style="font-size:.78rem;color:var(--a-muted)">Score: {{ t.score }}</span>{% endif %}
+      <span style="font-size:.78rem;color:var(--a-muted)">{{ t.duration_ms }}ms</span>
+      <span style="font-size:.74rem;color:var(--a-muted)">{{ t.created_at[:16] }}</span>
+    </div>
+    {% else %}
+    <p style="color:var(--a-muted);font-size:.84rem;padding:20px 0">No tests run yet</p>
+    {% endfor %}
+  </div>
+
+  <div class="a-card">
+    <div class="a-card-title"><i class="fa-solid fa-chart-pie"></i> Test Distribution</div>
+    <div style="height:180px"><canvas id="aiStatusChart" data-values='{{ stats|tojson }}'></canvas></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% block title %}Payments{% endblock %}
+{% block page_title %}Payment Management{% endblock %}
+{% block content %}
+<div class="a-stats-grid" style="margin-bottom:22px">
+  {% for t in totals %}
+  <div class="a-stat">
+    <div class="a-stat-label">{{ t.status }}</div>
+    <div class="a-stat-num">{{ t.cnt }}</div>
+    <div class="a-stat-sub">KES {{ "{:,.0f}".format(t.total or 0) }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="a-card">
+  <div class="a-card-header">
+    <div class="a-card-title"><i class="fa-solid fa-credit-card"></i> All Transactions</div>
+    <span style="font-size:.84rem;color:var(--a-muted)">{{ payments|length }} records</span>
+  </div>
+  <form method="GET">
+    <div class="filter-bar">
+      <select class="filter-select" name="status"><option value="">All statuses</option><option value="success" {% if status_f=='success' %}selected{% endif %}>Success</option><option value="pending" {% if status_f=='pending' %}selected{% endif %}>Pending</option><option value="failed" {% if status_f=='failed' %}selected{% endif %}>Failed</option></select>
+      <button type="submit" class="a-btn a-btn-primary">Filter</button>
+    </div>
+  </form>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>Reference</th><th>User</th><th>Plan</th><th>Amount</th><th>Channel</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td style="font-size:.78rem;font-family:monospace">{{ p.reference }}</td>
+          <td><strong>{{ p.full_name }}</strong><br><span style="font-size:.76rem;color:var(--a-muted)">{{ p.email }}</span></td>
+          <td><span class="a-badge a-badge-info">{{ p.plan }}</span></td>
+          <td><strong>{{ p.currency }} {{ "{:,.0f}".format(p.amount) }}</strong></td>
+          <td style="font-size:.82rem">{{ p.channel or 'card' }}</td>
+          <td style="font-size:.78rem;white-space:nowrap">{{ p.created_at[:10] }}</td>
+          <td><span class="a-badge a-badge-{{ p.status }}">{{ p.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;padding:28px;color:var(--a-muted)">No payments yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

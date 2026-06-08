@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section with Liquid BG -->
+<section class="hero liquid-bg">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+  </div>
+  <div class="hero-mesh"></div>
+  
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered Matching
+    </div>
+    
+    <h1>
+      Find Your <em class="glow-text">Dream Job</em><br>
+      With AI Intelligence
+    </h1>
+    
+    <p class="hero-sub">
+      Join thousands of job seekers using our AI-powered platform to find the perfect match. 
+      Get instant compatibility scores and apply to jobs that truly fit your skills.
+    </p>
+    
+    <div class="hero-btns">
+      <a href="{{ url_for('browse_jobs') }}" class="btn btn-cta btn-lg">
+        <i class="fa-solid fa-search"></i> Browse Jobs
+      </a>
+      <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg">
+        <i class="fa-solid fa-user-plus"></i> Sign Up Free
+      </a>
+    </div>
+    
+    <div class="hero-trust">
+      <div class="trust-badge"><i class="fa-solid fa-check-circle"></i> 1,000+ Active Jobs</div>
+      <div class="trust-badge"><i class="fa-solid fa-users"></i> 5,000+ Job Seekers</div>
+      <div class="trust-badge"><i class="fa-solid fa-building"></i> 200+ Companies</div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Row -->
+<section class="section" style="padding-top:80px">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card fade-up float">
+        <div class="stat-card-label">Active Jobs</div>
+        <div class="stat-card-num" data-count="1247">0</div>
+        <div class="stat-card-sub">Across 18 industries</div>
+      </div>
+      <div class="stat-card fade-up fade-up-1 float" style="animation-delay:0.1s">
+        <div class="stat-card-label">Job Seekers</div>
+        <div class="stat-card-num" data-count="5834">0</div>
+        <div class="stat-card-sub">Registered users</div>
+      </div>
+      <div class="stat-card fade-up fade-up-2 float" style="animation-delay:0.2s">
+        <div class="stat-card-label">Successful Matches</div>
+        <div class="stat-card-num" data-count="892">0</div>
+        <div class="stat-card-sub">Jobs filled</div>
+      </div>
+      <div class="stat-card fade-up fade-up-3 float" style="animation-delay:0.3s">
+        <div class="stat-card-label">AI Accuracy</div>
+        <div class="stat-card-num" data-count="95">0</div>
+        <div class="stat-card-sub">Match precision</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="section">
+  <div class="container" style="text-align:center;margin-bottom:44px">
+    <div class="section-label">WHY CHOOSE US</div>
+    <h2 class="section-title">Powered by AI, Built for Results</h2>
+    <p class="section-sub" style="margin:0 auto">
+      Our intelligent matching algorithm analyzes your CV and finds jobs that truly fit your skills.
+    </p>
+  </div>
+  
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feat-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>AI Match Scoring</h3>
+        <p>Get instant compatibility scores (0-100%) for every job. Know your fit before you apply.</p>
+      </div>
+      
+      <div class="feature-card fade-up fade-up-1">
+        <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Instant Applications</h3>
+        <p>One-click applications with your uploaded CV. No repetitive form filling.</p>
+      </div>
+      
+      <div class="feature-card fade-up fade-up-2">
+        <div class="feat-icon"><i class="fa-solid fa-ranking-star"></i></div>
+        <h3>Smart Ranking</h3>
+        <p>Employers see candidates ranked by AI. Your skills shine through automatically.</p>
+      </div>
+      
+      <div class="feature-card fade-up fade-up-3">
+        <div class="feat-icon"><i class="fa-solid fa-search-plus"></i></div>
+        <h3>Advanced Search</h3>
+        <p>Filter by category, salary, location, and experience. Find exactly what you need.</p>
+      </div>
+      
+      <div class="feature-card fade-up">
+        <div class="feat-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <h3>Save Jobs</h3>
+        <p>Bookmark interesting positions and apply later. Never lose track of opportunities.</p>
+      </div>
+      
+      <div class="feature-card fade-up fade-up-1">
+        <div class="feat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+        <h3>M-Pesa Payments</h3>
+        <p>Upgrade with M-Pesa STK Push. Instant payment confirmation via Paystack.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Role Cards -->
+<section class="section" style="background:var(--bg-alt)">
+  <div class="container" style="text-align:center;margin-bottom:44px">
+    <div class="section-label">WHO WE SERVE</div>
+    <h2 class="section-title">Built for Job Seekers & Employers</h2>
+  </div>
+  
+  <div class="container">
+    <div class="roles-grid">
+      <div class="role-card fade-up">
+        <div class="role-tag"><i class="fa-solid fa-user-tie"></i> Job Seekers</div>
+        <h3>Land Your Dream Job</h3>
+        <ul class="role-list">
+          <li>Upload your CV once, apply to unlimited jobs</li>
+          <li>See your match score before applying</li>
+          <li>Track all applications in one dashboard</li>
+          <li>Get AI-powered job recommendations</li>
+          <li>Save jobs and set up alerts</li>
+        </ul>
+        <a href="{{ url_for('register') }}?role=jobseeker" class="btn btn-primary btn-block">
+          Start Job Hunting
+        </a>
+      </div>
+      
+      <div class="role-card fade-up fade-up-2">
+        <div class="role-tag" style="background:rgba(255,107,53,0.1);border-color:var(--accent);color:var(--accent)">
+          <i class="fa-solid fa-briefcase"></i> Employers
+        </div>
+        <h3>Hire Top Talent Faster</h3>
+        <ul class="role-list">
+          <li>Post unlimited job openings</li>
+          <li>See AI-ranked candidates by match score</li>
+          <li>View extracted skills automatically</li>
+          <li>Feature jobs for premium visibility</li>
+          <li>Track applications and manage hiring</li>
+        </ul>
+        <a href="{{ url_for('register') }}?role=employer" class="btn btn-cta btn-block">
+          Start Hiring Today
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="background:var(--gradient-hero);color:#fff;text-align:center;padding:100px 0">
+  <div class="container" style="max-width:700px">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;margin-bottom:16px;color:#fff">
+      Ready to Transform Your Career?
+    </h2>
+    <p style="font-size:1.1rem;margin-bottom:36px;opacity:0.95">
+      Join 5,000+ job seekers who found their perfect match with our AI-powered platform.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="{{ url_for('browse_jobs') }}" class="btn" style="background:#fff;color:var(--primary);font-weight:700;padding:14px 32px;font-size:1rem">
+        <i class="fa-solid fa-search"></i> Browse 1,000+ Jobs
+      </a>
+      <a href="{{ url_for('register') }}" class="btn" style="background:rgba(255,255,255,0.2);border:2px solid #fff;color:#fff;padding:14px 32px;font-size:1rem">
+        <i class="fa-solid fa-rocket"></i> Sign Up Free
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

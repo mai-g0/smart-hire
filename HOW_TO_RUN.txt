@@ -1,0 +1,116 @@
+=============================================
+  SmartHire - HOW TO RUN (Windows Guide)
+=============================================
+
+STEP 1 — Extract the ZIP file
+-------------------------------
+Right-click the downloaded ZIP → Extract All
+You will get a folder called "smarthire"
+
+STEP 2 — Open PowerShell or Command Prompt INSIDE the folder
+--------------------------------------------------------------
+Option A (easiest):
+  Open the "smarthire" folder in File Explorer
+  Click the address bar at the top, type:  cmd
+  Press Enter — a Command Prompt opens already inside the folder
+
+Option B:
+  Open PowerShell / Command Prompt normally, then type:
+  cd C:\Users\YourName\Desktop\smarthire
+  (change the path to wherever you extracted the folder)
+
+STEP 3 — Install Python packages
+----------------------------------
+Type this and press Enter:
+  pip install -r requirements.txt
+
+Wait for it to finish (may take 1-2 minutes).
+
+STEP 4 — Run the application
+------------------------------
+Type this and press Enter:
+  python app.py
+
+You should see:
+  * Running on http://127.0.0.1:5000
+
+STEP 5 — Open in browser
+--------------------------
+Open Chrome / Edge / Firefox
+Go to:  http://127.0.0.1:5000
+
+You should see the SmartHire homepage!
+
+=============================================
+  TROUBLESHOOTING
+=============================================
+
+Problem: "cd smarthire" gives "path not found"
+Fix: You are ALREADY inside the smarthire folder.
+     Just run:  python app.py
+     Do NOT type "cd smarthire" again.
+
+Problem: "python is not recognized"
+Fix: Install Python from https://python.org
+     During install, tick "Add Python to PATH"
+
+Problem: "No module named flask"  
+Fix: Run:  pip install -r requirements.txt
+
+Problem: "No module named nltk" or NLTK errors
+Fix: Run:  python -m nltk.downloader punkt stopwords
+
+Problem: Port already in use
+Fix: Run on a different port:
+     python app.py
+     (or kill the old process and try again)
+
+=============================================
+  QUICK COMMANDS REFERENCE
+=============================================
+
+Install packages:
+  pip install -r requirements.txt
+
+Run app:
+  python app.py
+
+Open in browser:
+  http://127.0.0.1:5000
+
+Stop the server:
+  Press Ctrl+C in the terminal
+
+=============================================
+  HOW TO TEST
+=============================================
+
+1. Open http://127.0.0.1:5000
+
+2. Register as Job Seeker:
+   - Click Register
+   - Fill in details
+   - Role: Job Seeker
+
+3. Upload a CV:
+   - Click "Upload CV"
+   - Choose sample_data/sample_cv_1.txt
+
+4. Open a new Incognito window (or different browser)
+   Register as Employer
+   Post a Job using the sample job below:
+
+--- SAMPLE JOB TO POST ---
+Title: Python Developer
+Description: We are looking for an experienced Python Developer
+with knowledge of Django, Flask, PostgreSQL, and REST APIs.
+Experience with Docker and AWS is a plus. Must know Git.
+Required Skills: Python, Django, PostgreSQL, REST API, Git, Docker
+
+5. Go back to Job Seeker account
+   View your Dashboard — you should see the job with a match %
+
+6. Apply for the job
+   Log in as Employer and see yourself ranked in View Candidates
+
+=============================================

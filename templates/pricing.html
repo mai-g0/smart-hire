@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Pricing — SmartHire{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:980px">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Choose Your Plan</h2>
+      <p class="section-sub" style="margin:0 auto">Simple, transparent pricing. Start free, upgrade when you're ready.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Basic</div>
+        <div class="pricing-price">Free<span>/forever</span></div>
+        <ul class="pricing-features">
+          <li>Upload 1 CV</li>
+          <li>Apply to unlimited jobs</li>
+          <li>AI match scoring</li>
+          <li>Basic analytics</li>
+        </ul>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary btn-block">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-price">KES 999<span>/month</span></div>
+        <ul class="pricing-features">
+          <li>Upload unlimited CVs</li>
+          <li>Priority listing</li>
+          <li>Advanced analytics</li>
+          <li>Email notifications</li>
+          <li>Profile visibility boost</li>
+        </ul>
+        <form method="POST" action="{{ url_for('payment_initiate') }}">
+          <input type="hidden" name="plan" value="premium">
+          <input type="hidden" name="channel" value="card">
+          <input type="hidden" name="email" value="{{ session.get('username','') }}@example.com">
+          <button type="submit" class="btn btn-cta btn-block">Upgrade Now</button>
+        </form>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">KES 4,999<span>/month</span></div>
+        <ul class="pricing-features">
+          <li>Everything in Premium</li>
+          <li>Dedicated account manager</li>
+          <li>Custom integrations</li>
+          <li>Priority support</li>
+          <li>API access</li>
+        </ul>
+        <form method="POST" action="{{ url_for('payment_initiate') }}">
+          <input type="hidden" name="plan" value="enterprise">
+          <input type="hidden" name="channel" value="card">
+          <button type="submit" class="btn btn-primary btn-block">Contact Sales</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- M-Pesa option -->
+    {% if session.user_id %}
+    <div class="card" style="max-width:600px;margin:44px auto 0;text-align:center">
+      <div class="card-title" style="justify-content:center"><i class="fa-solid fa-mobile-screen-button" style="color:var(--accent)"></i> Pay with M-Pesa</div>
+      <p style="color:var(--text-secondary);font-size:.875rem;margin-bottom:20px">Get instant payment prompt on your phone</p>
+      <form method="POST" action="{{ url_for('payment_initiate') }}">
+        <input type="hidden" name="plan" value="premium">
+        <input type="hidden" name="channel" value="mobile_money">
+        <input type="hidden" name="email" value="{{ session.get('username') }}@example.com">
+        <div style="max-width:320px;margin:0 auto 16px">
+          <input type="tel" name="phone" placeholder="+254712345678" required
+            style="width:100%;padding:11px 14px;background:rgba(255,255,255,.6);border:1.5px solid var(--border-md);border-radius:var(--radius-sm);font-size:.9rem">
+        </div>
+        <button type="submit" class="btn btn-cta"><i class="fa-solid fa-mobile"></i> Pay KES 999 via M-Pesa</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

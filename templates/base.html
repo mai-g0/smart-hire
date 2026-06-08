@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SmartHire — AI-Powered Job Matching{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/vibrant.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="logo">
+        <div class="logo-mark">🎯</div>
+        <span>SmartHire</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('browse_jobs') }}">Browse Jobs</a>
+        
+        {% if session.user_id %}
+          {% if session.role == 'jobseeker' %}
+            <a href="{{ url_for('jobseeker_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('saved_jobs') }}">Saved Jobs</a>
+          {% elif session.role == 'employer' %}
+            <a href="{{ url_for('employer_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('post_job') }}">Post Job</a>
+          {% endif %}
+          
+          {% if session.admin_role %}
+            <a href="{{ url_for('admin_dashboard') }}" style="color:var(--danger);font-weight:700">Admin</a>
+          {% endif %}
+          
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('pricing') }}">Pricing</a>
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}" class="btn-nav">Sign Up</a>
+        {% endif %}
+        
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  <div class="flash-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            <span>{{ message }}</span>
+            <button onclick="this.parentElement.remove()" aria-label="Close">&times;</button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">SmartHire</div>
+      <div class="footer-text">&copy; 2024 SmartHire. AI-Powered Job Matching.</div>
+      <div class="footer-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('browse_jobs') }}">Browse Jobs</a>
+        <a href="{{ url_for('pricing') }}">Pricing</a>
+        {% if session.admin_role %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

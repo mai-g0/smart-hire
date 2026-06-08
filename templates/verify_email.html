@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Verify Email — SmartHire{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-heading">Verify Your Email</div>
+    <p class="auth-sub">We've sent a verification code to<br><strong>{{ email }}</strong></p>
+
+    <form method="POST" action="{{ url_for('verify_email') }}">
+      <div class="form-group">
+        <label><i class="fa-solid fa-envelope-open fa-xs"></i> Verification Code</label>
+        <input 
+          type="text" 
+          name="verification_code" 
+          required 
+          placeholder="000000" 
+          autocomplete="off"
+          maxlength="6"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          style="text-align: center; font-size: 18px; letter-spacing: 8px; font-weight: bold;">
+      </div>
+
+      <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 12px;">
+        The code is valid for 10 minutes
+      </p>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-check-circle"></i> Verify Email
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 16px;">
+      <p style="font-size: 13px; color: #666; margin-bottom: 8px;">Didn't receive a code?</p>
+      <button 
+        type="button" 
+        id="resend-btn"
+        class="btn btn-link"
+        onclick="resendCode()"
+        style="padding: 0; cursor: pointer; color: #0066cc; font-weight: 500;">
+        <i class="fa-solid fa-rotate-right fa-xs"></i> Resend Code
+      </button>
+      <p id="resend-msg" style="font-size: 11px; color: #666; margin-top: 6px;"></p>
+    </div>
+
+    <p class="auth-link" style="margin-top: 16px;">
+      <a href="{{ url_for('register') }}"><i class="fa-solid fa-arrow-left fa-xs"></i> Back to Registration</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .btn-link {
+    background: none;
+    border: none;
+    color: #0066cc;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+
+  input[type="text"][pattern] {
+    font-family: monospace;
+  }
+</style>
+
+<script>
+let resendCooldown = 0;
+
+function updateResendButton() {
+  const btn = document.getElementById('resend-btn');
+  const msg = document.getElementById('resend-msg');
+  
+  if (resendCooldown > 0) {
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+    msg.textContent = `Try again in ${resendCooldown}s`;
+    resendCooldown--;
+    setTimeout(updateResendButton, 1000);
+  } else {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+    msg.textContent = '';
+  }
+}
+
+function resendCode() {
+  const btn = document.getElementById('resend-btn');
+  const msg = document.getElementById('resend-msg');
+  
+  if (resendCooldown > 0) return;
+  
+  btn.disabled = true;
+  btn.style.opacity = '0.5';
+  msg.textContent = 'Sending...';
+  
+  fetch('{{ url_for("resend_verification_code") }}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    }
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      msg.textContent = '✓ Code resent successfully!';
+      msg.style.color = '#28a745';
+      resendCooldown = 60;
+      updateResendButton();
+    } else {
+      msg.textContent = `Error: ${data.message}`;
+      msg.style.color = '#dc3545';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  })
+  .catch(e => {
+    console.error('Resend error:', e);
+    msg.textContent = 'Error sending code. Please try again.';
+    msg.style.color = '#dc3545';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  });
+}
+</script>
+{% endblock %}

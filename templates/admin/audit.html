@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}Audit Log{% endblock %}
+{% block page_title %}Audit Trail{% endblock %}
+{% block content %}
+<div class="a-card">
+  <div class="a-card-title"><i class="fa-solid fa-scroll"></i> Activity Log</div>
+  <p style="font-size:.84rem;color:var(--a-muted);margin-bottom:16px">Last 200 actions tracked</p>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>IP</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td style="font-size:.78rem;white-space:nowrap">{{ log.created_at[:16] }}</td>
+          <td>{{ log.username or '—' }}</td>
+          <td><span class="a-badge a-badge-info">{{ log.action }}</span></td>
+          <td style="font-size:.82rem;color:var(--a-text2)">{{ log.target or '—' }}</td>
+          <td style="font-size:.78rem;font-family:monospace">{{ log.ip_address or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align:center;padding:28px;color:var(--a-muted)">No audit logs yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

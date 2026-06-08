@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }} — SmartHire{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div style="max-width:980px;margin:0 auto">
+    <!-- Company Header -->
+    <div class="card fade-up" style="padding:36px">
+      <div style="display:flex;gap:24px;align-items:start;margin-bottom:24px">
+        <div style="width:100px;height:100px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);display:grid;place-items:center;overflow:hidden">
+          {% if company.logo_url %}
+          <img src="{{ company.logo_url }}" alt="{{ company.name }}" style="width:100%;height:100%;object-fit:cover">
+          {% else %}
+          <i class="fa-solid fa-building" style="font-size:2.5rem;color:var(--accent)"></i>
+          {% endif %}
+        </div>
+        <div style="flex:1">
+          <h1 style="font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--text-primary);margin-bottom:8px">{{ company.name }}</h1>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--text-muted);font-size:.9rem;margin-bottom:12px">
+            {% if company.industry %}<span><i class="fa-solid fa-industry"></i> {{ company.industry }}</span>{% endif %}
+            {% if company.location %}<span>•</span><span><i class="fa-solid fa-location-dot"></i> {{ company.location }}</span>{% endif %}
+            {% if company.size %}<span>•</span><span><i class="fa-solid fa-users"></i> {{ company.size }}</span>{% endif %}
+            {% if company.website %}<span>•</span><a href="{{ company.website }}" target="_blank" style="color:var(--accent)"><i class="fa-solid fa-globe"></i> Website</a>{% endif %}
+          </div>
+          {% if session.user_id %}
+          <button class="btn btn-secondary" id="followBtn" data-company-id="{{ company.id }}" data-following="{{ 'true' if is_following else 'false' }}">
+            <i class="fa-{% if is_following %}solid{% else %}regular{% endif %} fa-bell"></i> {% if is_following %}Following{% else %}Follow Company{% endif %}
+          </button>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if company.description %}
+      <div style="padding:20px;background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--radius-md)">
+        <h3 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:10px">About Us</h3>
+        <p style="color:var(--text-secondary);line-height:1.75">{{ company.description }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Company Jobs -->
+    <div class="card fade-up fade-up-2" style="margin-top:24px">
+      <h2 class="card-title"><i class="fa-solid fa-briefcase card-title-icon"></i> Open Positions ({{ jobs|length }})</h2>
+      
+      {% if jobs %}
+      <div class="job-cards" style="margin-top:20px">
+        {% for job in jobs %}
+        <div class="job-card">
+          <div class="job-card-header">
+            <div class="job-card-main">
+              <h3 class="job-card-title"><a href="{{ url_for('view_job', job_id=job.id) }}">{{ job.title }}</a></h3>
+              <div class="job-card-company">{{ job.location or 'Kenya' }} • Posted {{ job.posted_at[:10] }}</div>
+            </div>
+          </div>
+          <div class="job-card-body">
+            <p class="job-card-desc">{{ job.description[:150] }}...</p>
+            <div class="job-card-tags">
+              {% if job.job_type %}<span class="job-tag job-tag-type">{{ job.job_type }}</span>{% endif %}
+              {% if job.experience_level %}<span class="job-tag job-tag-exp">{{ job.experience_level }}</span>{% endif %}
+            </div>
+          </div>
+          <div class="job-card-footer">
+            <div class="job-card-meta">
+              {% if job.application_count %}<span><i class="fa-solid fa-users"></i> {{ job.application_count }} applicants</span>{% endif %}
+            </div>
+            <a href="{{ url_for('view_job', job_id=job.id) }}" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <p>No open positions at the moment</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('followBtn')?.addEventListener('click', async function() {
+  const companyId = this.dataset.companyId;
+  const resp = await fetch(`/api/follow-company/${companyId}`, {method: 'POST'});
+  const data = await resp.json();
+  const icon = this.querySelector('i');
+  
+  if (data.following) {
+    icon.className = 'fa-solid fa-bell';
+    this.innerHTML = '<i class="fa-solid fa-bell"></i> Following';
+  } else {
+    icon.className = 'fa-regular fa-bell';
+    this.innerHTML = '<i class="fa-regular fa-bell"></i> Follow Company';
+  }
+});
+</script>
+{% endblock %}

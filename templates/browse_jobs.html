@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}Browse Jobs — SmartHire{% endblock %}
+{% block content %}
+<div class="browse-wrapper">
+  <!-- Search Hero -->
+  <section class="search-hero">
+    <div class="container">
+      <h1 class="search-hero-title">Find Your Dream Job</h1>
+      <p class="search-hero-sub">{{ total_jobs }} opportunities waiting for you</p>
+      
+      <form method="GET" action="{{ url_for('browse_jobs') }}" class="search-form">
+        <div class="search-inputs">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="q" value="{{ query }}" placeholder="Job title, keywords, or company...">
+          </div>
+          <div class="search-input-group">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" name="location" value="{{ location }}" placeholder="City or region...">
+          </div>
+          <button type="submit" class="btn btn-cta"><i class="fa-solid fa-search"></i> Search Jobs</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="container browse-container">
+    <div class="browse-layout">
+      <!-- Sidebar Filters -->
+      <aside class="browse-sidebar">
+        <div class="filter-card">
+          <h3 class="filter-title"><i class="fa-solid fa-filter"></i> Filters</h3>
+          
+          <form method="GET" action="{{ url_for('browse_jobs') }}" id="filterForm">
+            <input type="hidden" name="q" value="{{ query }}">
+            <input type="hidden" name="location" value="{{ location }}">
+            
+            <!-- Category Filter -->
+            <div class="filter-section">
+              <div class="filter-label">Category</div>
+              <select name="category" onchange="this.form.submit()" class="filter-select">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.slug }}" {% if category==cat.slug %}selected{% endif %}>
+                  {{ cat.name }} ({{ cat.count }})
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Job Type Filter -->
+            <div class="filter-section">
+              <div class="filter-label">Job Type</div>
+              <select name="job_type" onchange="this.form.submit()" class="filter-select">
+                <option value="">All Types</option>
+                <option value="Full-time" {% if job_type=='Full-time' %}selected{% endif %}>Full-time</option>
+                <option value="Part-time" {% if job_type=='Part-time' %}selected{% endif %}>Part-time</option>
+                <option value="Contract" {% if job_type=='Contract' %}selected{% endif %}>Contract</option>
+                <option value="Internship" {% if job_type=='Internship' %}selected{% endif %}>Internship</option>
+                <option value="Remote" {% if job_type=='Remote' %}selected{% endif %}>Remote</option>
+              </select>
+            </div>
+
+            <!-- Experience Level -->
+            <div class="filter-section">
+              <div class="filter-label">Experience</div>
+              <select name="experience" onchange="this.form.submit()" class="filter-select">
+                <option value="">All Levels</option>
+                <option value="Entry Level" {% if experience=='Entry Level' %}selected{% endif %}>Entry Level</option>
+                <option value="Mid Level" {% if experience=='Mid Level' %}selected{% endif %}>Mid Level</option>
+                <option value="Senior Level" {% if experience=='Senior Level' %}selected{% endif %}>Senior Level</option>
+                <option value="Executive" {% if experience=='Executive' %}selected{% endif %}>Executive</option>
+              </select>
+            </div>
+
+            <!-- Salary Range -->
+            <div class="filter-section">
+              <div class="filter-label">Salary Range (KES)</div>
+              <input type="number" name="min_salary" value="{{ min_salary }}" placeholder="Min" class="filter-input">
+              <input type="number" name="max_salary" value="{{ max_salary }}" placeholder="Max" class="filter-input" style="margin-top:8px">
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary btn-sm btn-block">Apply Filters</button>
+              <a href="{{ url_for('browse_jobs') }}" class="btn btn-ghost btn-sm btn-block">Clear All</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Categories -->
+        <div class="filter-card" style="margin-top:16px">
+          <h3 class="filter-title"><i class="fa-solid fa-layer-group"></i> Popular Categories</h3>
+          <div class="quick-cats">
+            {% for cat in categories[:6] %}
+            <a href="{{ url_for('browse_jobs', category=cat.slug) }}" class="quick-cat">
+              <i class="fa-solid {{ cat.icon }}"></i>
+              <span>{{ cat.name }}</span>
+              <span class="quick-cat-count">{{ cat.count }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="browse-main">
+        <!-- Results Header -->
+        <div class="results-header">
+          <div class="results-info">
+            <h2 class="results-title">{{ jobs|length }} Jobs Found</h2>
+            {% if query or location or category %}
+            <div class="active-filters">
+              {% if query %}<span class="filter-tag">{{ query }} <button onclick="clearFilter('q')">×</button></span>{% endif %}
+              {% if location %}<span class="filter-tag">📍 {{ location }} <button onclick="clearFilter('location')">×</button></span>{% endif %}
+              {% if category %}<span class="filter-tag">{{ category }} <button onclick="clearFilter('category')">×</button></span>{% endif %}
+            </div>
+            {% endif %}
+          </div>
+          <div class="results-sort">
+            <select name="sort" onchange="window.location.href='?sort='+this.value+'&q={{ query }}&location={{ location }}&category={{ category }}'" class="sort-select">
+              <option value="date">Latest First</option>
+              <option value="salary">Highest Salary</option>
+              <option value="relevance">Most Relevant</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Job Listings -->
+        <div class="job-cards">
+          {% for job in jobs %}
+          <div class="job-card {% if job.is_featured %}job-featured{% endif %}">
+            {% if job.is_featured %}
+            <div class="featured-badge"><i class="fa-solid fa-star"></i> Featured</div>
+            {% endif %}
+            
+            <div class="job-card-header">
+              <div class="job-company-logo">
+                {% if job.company_logo %}
+                <img src="{{ job.company_logo }}" alt="{{ job.company_name }}">
+                {% else %}
+                <i class="fa-solid fa-building"></i>
+                {% endif %}
+              </div>
+              <div class="job-card-main">
+                <h3 class="job-card-title">
+                  <a href="{{ url_for('view_job', job_id=job.id) }}">{{ job.title }}</a>
+                </h3>
+                <div class="job-card-company">
+                  {% if job.company_id %}
+                  <a href="{{ url_for('view_company', company_id=job.company_id) }}">{{ job.company_name or 'Company' }}</a>
+                  {% else %}
+                  <span>{{ job.employer_name }}</span>
+                  {% endif %}
+                  • <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> {{ job.location or 'Kenya' }}</span>
+                </div>
+              </div>
+              {% if session.user_id and session.role == 'jobseeker' %}
+              <button class="btn-save-job" data-job-id="{{ job.id }}" title="Save job">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+              {% endif %}
+            </div>
+
+            <div class="job-card-body">
+              <p class="job-card-desc">{{ job.description[:180] }}...</p>
+              
+              <div class="job-card-tags">
+                {% if job.job_type %}
+                <span class="job-tag job-tag-type"><i class="fa-solid fa-briefcase"></i> {{ job.job_type }}</span>
+                {% endif %}
+                {% if job.experience_level %}
+                <span class="job-tag job-tag-exp"><i class="fa-solid fa-chart-line"></i> {{ job.experience_level }}</span>
+                {% endif %}
+                {% if job.min_salary %}
+                <span class="job-tag job-tag-salary"><i class="fa-solid fa-money-bill-wave"></i> KES {{ "{:,.0f}".format(job.min_salary) }}{% if job.max_salary %} - {{ "{:,.0f}".format(job.max_salary) }}{% endif %}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <span><i class="fa-solid fa-clock"></i> {{ job.posted_at[:10] }}</span>
+                {% if job.application_count %}
+                <span><i class="fa-solid fa-users"></i> {{ job.application_count }} applicants</span>
+                {% endif %}
+              </div>
+              {% if session.user_id and session.role == 'jobseeker' %}
+              <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-paper-plane"></i> Apply Now
+              </a>
+              {% else %}
+              <a href="{{ url_for('view_job', job_id=job.id) }}" class="btn btn-secondary btn-sm">
+                View Details
+              </a>
+              {% endif %}
+            </div>
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="fa-solid fa-briefcase-blank"></i></div>
+            <p>No jobs match your criteria</p>
+            <a href="{{ url_for('browse_jobs') }}" class="btn btn-primary">Clear Filters</a>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination (if needed) -->
+        {% if total_jobs > 20 %}
+        <div class="pagination">
+          <button class="btn btn-ghost btn-sm">&laquo; Previous</button>
+          <span class="pagination-info">Page 1 of {{ (total_jobs / 20)|round(0,'ceil')|int }}</span>
+          <button class="btn btn-ghost btn-sm">Next &raquo;</button>
+        </div>
+        {% endif %}
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+function clearFilter(param) {
+  const url = new URL(window.location);
+  url.searchParams.delete(param);
+  window.location.href = url.toString();
+}
+
+// Save job functionality
+document.querySelectorAll('.btn-save-job').forEach(btn => {
+  btn.addEventListener('click', async function(e) {
+    e.stopPropagation();
+    const jobId = this.dataset.jobId;
+    const icon = this.querySelector('i');
+    
+    try {
+      const resp = await fetch(`/api/save-job/${jobId}`, {method: 'POST'});
+      const data = await resp.json();
+      
+      if (data.saved) {
+        icon.className = 'fa-solid fa-bookmark';
+        this.classList.add('saved');
+      } else {
+        icon.className = 'fa-regular fa-bookmark';
+        this.classList.remove('saved');
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  });
+});
+</script>
+{% endblock %}
